@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>EmailValidation.SemanticKernel</RootNamespace>
+    <AssemblyName>EmailValidation.SemanticKernel</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- This project pins its own package versions below, so it opts out of Central Package Management: under an
+         app's Directory.Packages.props it would otherwise fail with NU1008. -->
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+
+    <PathMap>$(MSBuildProjectDirectory)=/_/</PathMap>
+    <DebugType>embedded</DebugType>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <PackageId>EmailValidation.SemanticKernel</PackageId>
+    <Version>1.1.4</Version>
+    <Authors>email-validation.org &lt;support@email-validation.org&gt;</Authors>
+    <Company>Email Validation LLC</Company>
+    <Product>email-validation.org for Semantic Kernel</Product>
+    <Description>A Semantic Kernel plugin with one function, validate_email, that lets an agent check whether an email address can receive mail with the email-validation.org API.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://email-validation.org/docs/guides/semantic-kernel/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/email-validation-dev/email-validation-semantic-kernel</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The framework your app already runs (MIT): KernelFunction, KernelPluginFactory, the plugin builder. 1.83.0 is
+         the release this plugin is built and tested against; NuGet takes it or any later 1.x your app asks for. -->
+    <PackageReference Include="Microsoft.SemanticKernel.Core" Version="1.83.0" />
+    <!-- Semantic Kernel 1.83.0 brings System.Text.Json 10.0.6; 10.0.16 fixes a denial of service in it
+         (GHSA-jhxf-6qff-p2jg). Named here so every build of this plugin gets the fixed release. -->
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
+    <!-- Our .NET SDK (MIT), from nuget.org. -->
+    <PackageReference Include="EmailValidation.Sdk" Version="1.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+</Project>
