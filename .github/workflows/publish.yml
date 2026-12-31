@@ -1,0 +1,73 @@
+# Publishes each package of this repository to NuGet when a version tag is pushed. There is no key anywhere: nuget.org
+# trusts this one workflow of this one repository ("Trusted Publishing") and gives it a key for this run alone. Every action
+# is pinned to a commit. The packages are built in a job of their own, which can ask for no key: a build runs the code of
+# its tools.
+name: publish
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  # the same, started by hand on a version tag, when a run did not reach NuGet
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: The tag is the version of every package
+        run: for p in src/*/*.??proj; do grep -q "<Version>${GITHUB_REF_NAME#v}</Version>" "$p"; done
+      - name: Build
+        run: for p in src/*/*.??proj; do dotnet pack --disable-build-servers -c Release -o out "$p"; done
+      # the files on nuget.org are compared with these one by one: it adds its signature to each package
+      - name: The files' hashes
+        run: |
+          mkdir files
+          for p in out/*.nupkg; do unzip -q "$p" -d "files/$(basename "$p" .nupkg)"; done
+          cd files
+          find . -type f -printf '%P\0' | sort -z | xargs -0 sha256sum -- | sed 's/^/file sha256 /'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: out/
+          if-no-files-found: error
+          retention-days: 1
+  nuget:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+          path: out/
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        id: login
+        with:
+          user: Email-Verification
+      - name: Publish
+        run: dotnet nuget push out/*.nupkg --api-key "$KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        env:
+          KEY: ${{ steps.login.outputs.NUGET_API_KEY }}

@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.5] - 2026-12-31
+
+- Security fixes. Please update to 1.1.5.
+- It takes our .NET SDK 1.2.2 from nuget.org (`EmailValidation.Sdk`), which was 1.2.1 before.
+
 ## [1.1.4] - 2026-12-28
 
 - Security fixes. Please update to 1.1.4.

@@ -17,7 +17,7 @@
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
     <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
     <PackageId>EmailValidation.SemanticKernel</PackageId>
-    <Version>1.1.4</Version>
+    <Version>1.1.5</Version>
     <Authors>email-validation.org &lt;support@email-validation.org&gt;</Authors>
     <Company>Email Validation LLC</Company>
     <Product>email-validation.org for Semantic Kernel</Product>
@@ -37,7 +37,7 @@
          (GHSA-jhxf-6qff-p2jg). Named here so every build of this plugin gets the fixed release. -->
     <PackageReference Include="System.Text.Json" Version="10.0.16" />
     <!-- Our .NET SDK (MIT), from nuget.org. -->
-    <PackageReference Include="EmailValidation.Sdk" Version="1.2.1" />
+    <PackageReference Include="EmailValidation.Sdk" Version="1.2.2" />
   </ItemGroup>
 
   <ItemGroup>

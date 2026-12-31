@@ -26,7 +26,7 @@ public sealed class EmailValidationPlugin : IDisposable
     public const string FunctionName = "validate_email";
 
     /// <summary>The package version, sent in the User-Agent.</summary>
-    public const string Version = "1.1.4";
+    public const string Version = "1.1.5";
 
     /// <summary>The User-Agent every request carries.</summary>
     public static readonly string UserAgent =
