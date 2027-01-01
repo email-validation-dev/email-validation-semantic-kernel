@@ -17,7 +17,7 @@
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
     <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
     <PackageId>EmailValidation.SemanticKernel</PackageId>
-    <Version>1.1.5</Version>
+    <Version>1.1.7</Version>
     <Authors>email-validation.org &lt;support@email-validation.org&gt;</Authors>
     <Company>Email Validation LLC</Company>
     <Product>email-validation.org for Semantic Kernel</Product>

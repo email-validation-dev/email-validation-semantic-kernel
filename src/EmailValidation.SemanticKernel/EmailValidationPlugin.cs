@@ -26,7 +26,7 @@ public sealed class EmailValidationPlugin : IDisposable
     public const string FunctionName = "validate_email";
 
     /// <summary>The package version, sent in the User-Agent.</summary>
-    public const string Version = "1.1.5";
+    public const string Version = "1.1.7";
 
     /// <summary>The User-Agent every request carries.</summary>
     public static readonly string UserAgent =
@@ -121,8 +121,8 @@ public sealed class EmailValidationPlugin : IDisposable
         {
             return Messages.FromError(error, _timeout.TotalSeconds, _key);
         }
-        // a 200 whose body is not a result (no status of the five) is no verdict on the address
-        if (!Messages.Statuses.Contains(result.Status)) return Messages.NotAResult();
+        // a 200 whose body is not a result (no status of the five), or is about another address, is no verdict on this one
+        if (!Messages.Statuses.Contains(result.Status) || !KeyEcho.IsAbout(result.Email, result.Reason, email)) return Messages.NotAResult();
         // only what our API says reaches the model, and nothing that quotes the key (a proxy in front of our API could write
         // anything)
         var json = JsonSerializer.SerializeToNode(result, ResultJson)!.AsObject();
